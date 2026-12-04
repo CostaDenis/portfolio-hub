@@ -10,6 +10,7 @@ Minha motivação surgiu, primeiramente, por já gostar dessa área de investime
 - CQRS
 - Testes
 
+[![CI](https://github.com/CostaDenis/portfolio-hub/actions/workflows/ci.yml/badge.svg)](https://github.com/CostaDenis/portfolio-hub/actions/workflows/ci.yml)
 ![.NET 10](https://img.shields.io/badge/.NET-10-512BD4?logo=dotnet&logoColor=white)
 ![Blazor WebAssembly](https://img.shields.io/badge/Blazor-WebAssembly-512BD4?logo=blazor&logoColor=white)
 ![SQL Server](https://img.shields.io/badge/SQL%20Server-2022-CC2927?logo=microsoftsqlserver&logoColor=white)
@@ -30,6 +31,14 @@ Minha motivação surgiu, primeiramente, por já gostar dessa área de investime
   - Um serviço em segundo plano atualiza os preços a cada 30 minutos.
   - Botão **"Atualizar preços"** na tela, com limite de uma sincronização manual por minuto.
   - Ações e FIIs só são buscados no horário de pregão da B3, e ativos atualizados há menos de 15 minutos são pulados, respeitando a cota gratuita da brapi.
+
+> [!IMPORTANT]
+> Para que o preço seja sincronizado, o ticker cadastrado precisa ser o **código oficial do ativo**:
+>
+> - **Ações e FIIs**: o código da B3, como `PETR4`, `ITUB4` ou `MXRF11`.
+> - **Criptomoedas**: o símbolo usado na Binance, como `BTC`, `ETH` ou `SOL` (e não `BITCOIN`). A cotação é buscada no par em reais (`BTCBRL`), então só funcionam moedas que têm esse par na Binance.
+>
+> Se o ticker não for encontrado, o ativo aparece como "não encontrado" no resultado da sincronização. Nesse caso, ainda é possível atualizar o preço manualmente pelo botão **"Atualizar preço"** do ativo.
 
 ## Telas
 
